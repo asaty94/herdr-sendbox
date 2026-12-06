@@ -11,3 +11,46 @@ mkdir -p "$boxes"
 box_file() { printf '%s/%s' "$boxes" "${1//[^A-Za-z0-9_-]/_}"; }
 
 pane_alive() { "$herdr" pane get "$1" >/dev/null 2>&1; }
+
+# プラグインの config.toml から key = value の値を読む。無ければ $2 を返す。
+conf_get() {
+  local v
+  v="$(sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*\"\{0,1\}\([^\"#[:space:]]*\).*/\1/p" "$config/config.toml" 2>/dev/null | head -1)"
+  printf '%s' "${v:-$2}"
+}
+
+# 送り先に紐づく送信欄が開いていれば、そのペインIDを出す
+live_box() {
+  local f box
+  f="$(box_file "$1")"
+  [ -f "$f" ] || return 1
+  box="$(cat "$f")"
+  if pane_alive "$box"; then printf '%s' "$box"; else rm -f "$f"; return 1; fi
+}
+
+# 送り先の下に送信欄を開く。$2 が focus ならフォーカスを送信欄に移す。
+open_box() {
+  local target="$1" focus="--no-focus" height res box
+  [ "${2:-}" = "focus" ] && focus="--focus"
+  # 高さは、送り先と送信欄を合わせた高さに対する割合
+  height="$(conf_get height 0.2)"
+  res="$("$herdr" plugin pane open --plugin asaty94.sendbox --entrypoint box \
+    --placement split --direction down --target-pane "$target" \
+    --env "SENDBOX_TARGET=$target" "$focus")" || { echo "$res" >&2; return 1; }
+  box="$(jq -r '.result.plugin_pane.pane.pane_id // empty' <<<"$res")"
+  [ -n "$box" ] || return 1
+  echo "$box" >"$(box_file "$target")"
+  # 分割は半分ずつで開くので、境目を下げて送信欄を height の割合にする
+  "$herdr" pane resize --pane "$box" --direction down \
+    --amount "$(awk -v h="$height" 'BEGIN{print 0.5-h}')" >/dev/null 2>&1
+  return 0
+}
+
+# 閉じた送信欄の記録を消す（ワークスペースごと閉じたときなどに残る）
+sweep_boxes() {
+  local f
+  for f in "$boxes"/*; do
+    [ -f "$f" ] || continue
+    pane_alive "$(cat "$f")" || rm -f "$f"
+  done
+}
