@@ -1,0 +1,15 @@
+{
+    "autosave": 0,
+    "diffgutter": false,
+    "keymenu": false,
+    "mkparents": false,
+    "ruler": false,
+    "savecursor": false,
+    "saveundo": false,
+    "scrollbar": false,
+    "softwrap": true,
+    "wordwrap": true,
+    "statusline": false,
+    "pluginchannels": [],
+    "pluginrepos": []
+}
