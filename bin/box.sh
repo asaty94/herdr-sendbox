@@ -24,12 +24,21 @@ mkdir -p "$mc"
 cp "$root/micro/settings.json" "$root/micro/bindings.json" "$mc/"
 rm -rf "$mc/plug" && cp -R "$root/micro/plug" "$mc/plug"
 
-label="$("$herdr" pane get "$target" 2>/dev/null | jq -r '.result.pane | .display_agent // .agent // .pane_id' 2>/dev/null)"
-"$herdr" pane rename "$me" "送信欄 → ${label:-$target}" >/dev/null 2>&1
-
-( while pane_alive "$target"; do sleep 1; done
+# 1 秒ごとに送り先を見る。名前が変わったら（claude を起動したなど）送信欄の名前を付け直し、
+# 送り先が閉じたら送信欄も閉じる。
+(
+  shown=""
+  while info="$("$herdr" pane get "$target" 2>/dev/null)"; do
+    label="$(jq -r '.result.pane | .display_agent // .agent // .label // .pane_id' <<<"$info" 2>/dev/null)"
+    if [ "$label" != "$shown" ]; then
+      "$herdr" pane rename "$me" "送信欄 → ${label:-$target}" >/dev/null 2>&1
+      shown="$label"
+    fi
+    sleep 1
+  done
   rm -f "$(box_file "$target")"
-  "$herdr" pane close "$me" >/dev/null 2>&1 ) &
+  "$herdr" pane close "$me" >/dev/null 2>&1
+) &
 watcher=$!
 
 SENDBOX_SEND="$root/bin/send.sh" SENDBOX_TARGET="$target" micro -config-dir "$mc"
