@@ -20,6 +20,5 @@ function send(bp)
         return true
     end
     bp.Buf:Remove(bp.Buf:Start(), bp.Buf:End())
-    micro.InfoBar():Message("送信しました")
     return true
 end
