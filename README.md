@@ -26,8 +26,12 @@ herdr で worktree のワークスペースを作ったり開いたりすると�
 
 ## 入れ方
 
-1. micro を入れる: `brew install micro`
-2. プラグインをつなぐ: `herdr plugin link <このリポジトリのフォルダ>`
+herdr 0.9.5 以降で、macOS と Linux で動きます。
+
+1. 使う道具を入れる
+   - micro（送信欄の中で動くエディタ）: macOS は `brew install micro`、Linux は各ディストリビューションのパッケージか <https://micro-editor.github.io>
+   - jq: macOS 15 以降は最初から入っている。無ければ `brew install jq`（Linux は `apt install jq` など）
+2. プラグインを入れる: `herdr plugin install asaty94/herdr-sendbox`
 3. `~/.config/herdr/config.toml` にキーを足して、`herdr server reload-config` を実行する
 
 ```toml
@@ -36,6 +40,13 @@ key = "prefix+i"
 type = "plugin_action"
 command = "asaty94.sendbox.toggle"
 ```
+
+新しい版にするときは `herdr plugin update asaty94.sendbox` を実行します。
+
+### 手元のフォルダから使う（開発するとき）
+
+リポジトリを clone して `herdr plugin link <このリポジトリのフォルダ>` でつなぎます。
+`plugin install` で入れたものと同時には使えないので、先に `herdr plugin uninstall asaty94.sendbox` で外してください。
 
 ## 設定
 
