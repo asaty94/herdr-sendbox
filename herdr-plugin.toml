@@ -1,6 +1,6 @@
 id = "asaty94.sendbox"
 name = "sendbox"
-version = "0.2.1"
+version = "0.3.0"
 min_herdr_version = "0.9.5"
 description = "送り先のペインの下に送信欄を開き、Enter で送り先へ文章を送る（改行は Ctrl+J）"
 platforms = ["macos", "linux"]

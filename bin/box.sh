@@ -14,7 +14,8 @@ wait_and_exit() {
 }
 
 [ -n "$target" ] || wait_and_exit "送り先が分かりません。herdr のアクション「Sendbox: 送信欄を開く・閉じる」から開いてください。"
-command -v micro >/dev/null || wait_and_exit "micro が見つかりません。brew install micro を実行してから、もう一度開いてください。"
+command -v micro >/dev/null || wait_and_exit "micro が見つかりません。brew install micro（Linux はパッケージか https://micro-editor.github.io）で入れてから、もう一度開いてください。"
+command -v jq >/dev/null || wait_and_exit "jq が見つかりません。brew install jq（Linux は apt install jq など）を実行してから、もう一度開いてください。"
 
 echo "$me" >"$(box_file "$target")"
 
