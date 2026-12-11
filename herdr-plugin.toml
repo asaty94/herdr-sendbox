@@ -1,25 +1,25 @@
 id = "asaty94.sendbox"
 name = "sendbox"
-version = "0.3.0"
+version = "0.4.0"
 min_herdr_version = "0.9.5"
-description = "送り先のペインの下に送信欄を開き、Enter で送り先へ文章を送る（改行は Ctrl+J）"
+description = "送り先のペインの下に sendbox を開き、Enter で送り先へ文章を送る（改行は Ctrl+J）"
 platforms = ["macos", "linux"]
 
-# 送信欄。中身は micro。toggle アクションが送り先と SENDBOX_TARGET を渡して開く。
+# sendbox。中身は micro。toggle アクションが送り先と SENDBOX_TARGET を渡して開く。
 [[panes]]
 id = "box"
-title = "送信欄"
+title = "sendbox"
 placement = "split"
 command = ["bash", "bin/box.sh"]
 
-# 送信欄を開く・閉じる。キーは herdr の config.toml で割り当てる（README 参照）。
+# sendbox を開く・閉じる。キーは herdr の config.toml で割り当てる（README 参照）。
 [[actions]]
 id = "toggle"
-title = "Sendbox: 送信欄を開く・閉じる"
+title = "Sendbox: 開く・閉じる"
 contexts = ["pane", "workspace"]
 command = ["bash", "bin/toggle.sh"]
 
-# worktree のワークスペースが開いたら、最初のペインの下に送信欄を開く。
+# worktree のワークスペースが開いたら、最初のペインの下に sendbox を開く。
 # 止めるときは、プラグインの config.toml に auto_open = false と書く。
 [[events]]
 on = "worktree.created"

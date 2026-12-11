@@ -2,5 +2,6 @@
     "Enter": "lua:sendbox.send",
     "Ctrl-j": "InsertNewline",
     "Alt-Enter": "InsertNewline",
-    "Ctrl-q": "ForceQuit"
+    "Ctrl-q": "ForceQuit",
+    "MouseLeftRelease": "MouseRelease,lua:sendbox.copySelection"
 }

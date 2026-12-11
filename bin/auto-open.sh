@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# worktree のワークスペースが開いたら、最初のペインの下に送信欄を開く（フォーカスは移さない）。
+# worktree のワークスペースが開いたら、最初のペインの下に sendbox を開く（フォーカスは移さない）。
 # worktree.created と worktree.opened の両方で呼ばれ、同時に動くこともある。
-# どちらから呼ばれても、送信欄は 1 つだけ開く。
+# どちらから呼ばれても、sendbox は 1 つだけ開く。
 set -u
 source "$(dirname "$0")/common.sh"
 sweep_boxes
@@ -15,8 +15,8 @@ lock="$state/auto-open-${ws//[^A-Za-z0-9_-]/_}.lock"
 mkdir "$lock" 2>/dev/null || exit 0
 trap 'rmdir "$lock"' EXIT
 
-# reviewr も worktree を開いたときに右へ自動で開く。送信欄が先に開くと、reviewr の分割が
-# 送信欄の上だけにかかり、送信欄が画面の横幅いっぱいに広がってしまう。
+# reviewr も worktree を開いたときに右へ自動で開く。sendbox が先に開くと、reviewr の分割が
+# sendbox の上だけにかかり、sendbox が画面の横幅いっぱいに広がってしまう。
 # そこで reviewr が自動で開く設定なら、reviewr のペインが現れるまで（最大 5 秒）待つ。
 reviewr_expected() {
   "$herdr" plugin list --json 2>/dev/null \
@@ -41,11 +41,11 @@ target="$("$herdr" pane list --workspace "$ws" 2>/dev/null | jq -r '
   | .[0].pane_id // empty')"
 [ -n "$target" ] || exit 0
 
-# すでに送信欄がある（自分自身が送信欄、または送信欄が開いている）なら何もしない
+# すでに sendbox がある（自分自身が sendbox、または sendbox が開いている）なら何もしない
 grep -qxF "$target" "$boxes"/* 2>/dev/null && exit 0
 live_box "$target" >/dev/null && exit 0
 
-# 送信欄の横幅が送り先より広い（送信欄のあとで送り先の横が分割された）ときは、開き直す
+# sendbox の横幅が送り先より広い（sendbox のあとで送り先の横が分割された）ときは、開き直す
 width() { "$herdr" pane layout --pane "$target" 2>/dev/null | jq -r --arg id "$1" '.result.layout.panes[] | select(.pane_id == $id) | .rect.width'; }
 for attempt in 1 2; do
   open_box "$target" || exit 1
