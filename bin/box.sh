@@ -18,6 +18,8 @@ command -v micro >/dev/null || wait_and_exit "micro が見つかりません。b
 command -v jq >/dev/null || wait_and_exit "jq が見つかりません。brew install jq（Linux は apt install jq など）を実行してから、もう一度開いてください。"
 
 echo "$me" >"$(box_file "$target")"
+# 以前の版が残した送信履歴は使わないので消す
+rm -f "$state/history"
 
 # micro の設定は sendbox 専用。普段の micro（~/.config/micro）には触れない。
 mc="$state/micro"
@@ -42,7 +44,7 @@ rm -rf "$mc/plug" && cp -R "$root/micro/plug" "$mc/plug"
 ) &
 watcher=$!
 
-SENDBOX_SEND="$root/bin/send.sh" SENDBOX_TARGET="$target" SENDBOX_HISTORY="$state/history" micro -config-dir "$mc"
+SENDBOX_SEND="$root/bin/send.sh" SENDBOX_TARGET="$target" micro -config-dir "$mc"
 
 kill "$watcher" 2>/dev/null
 [ "$(cat "$(box_file "$target")" 2>/dev/null)" = "$me" ] && rm -f "$(box_file "$target")"
