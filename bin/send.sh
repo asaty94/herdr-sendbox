@@ -34,15 +34,4 @@ else
     || { echo "送れませんでした"; exit 1; }
 fi
 
-# 送れた文章を履歴に足す（1 行に 1 件。\ と改行は \\ と \n にする）。
-# 直前と同じ文章は足さず、新しい方から 100 件だけ残す。
-history="${SENDBOX_HISTORY:-}"
-if [ -n "$history" ]; then
-  line="${text//\\/\\\\}"
-  line="${line//$'\n'/\\n}"
-  if [ "$(tail -n 1 "$history" 2>/dev/null)" != "$line" ]; then
-    printf '%s\n' "$line" >>"$history"
-    tail -n 100 "$history" >"$history.tmp" && mv "$history.tmp" "$history"
-  fi
-fi
 exit 0

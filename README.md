@@ -8,19 +8,20 @@ AI エージェントの出力を読もうと上にスクロールすると、�
 
 | 操作 | キー |
 |---|---|
-| sendbox を開く・閉じる | `prefix+i`（Ctrl+B を押してから i） |
+| sendbox を開く | `prefix+i`（Ctrl+B を押してから i） |
+| sendbox を畳む・広げる | sendbox の右下の `[ ▼ ]`・`[ ▲ ]` を押す、または `prefix+i` |
 | 送る | Enter |
 | 改行 | Ctrl+J（Terminal.app で「Option キーを Meta キーとして使用」をオンにしていれば Opt+Enter でも改行できる） |
 | sendbox と送り先のあいだを移る | `prefix+k`（上へ）・`prefix+j`（下へ） |
-| 前に送った文章を呼び出す | 1 行目で ↑（古い方へ）・最終行で ↓（新しい方へ） |
 | 選んだ範囲をコピーする | マウスでドラッグする（ボタンを離すとコピーされる） |
 | sendbox を閉じる（書きかけは捨てる） | Ctrl+Q |
 
 - sendbox は、開いたときに選んでいたペイン（**送り先**）に紐づきます。sendbox の名前に送り先が出ます。
 - 送ったら sendbox は空になり、フォーカスは sendbox に残ります。空のまま Enter を押しても何も送りません。
-- 送り先のエージェントが承認待ちのときは送らず、文章を欄に残したまま知らせます。作業中のときはそのまま送ります。
+- 送り先のエージェントが承認待ちのときは送らず、文章を欄に残したまま、右下のボタンの行に理由を出します。作業中のときはそのまま送ります。
 - 送り先が閉じたら、sendbox も閉じます。
-- 送れた文章は**送信履歴**に残ります。送り先にかかわらず全体で 1 つ、新しい方から 100 件までです。続けて同じ文章を送ったときは 1 件にまとめます。いちばん新しい履歴から ↓ を押すと、呼び出す前に書いていた文章に戻ります。
+- sendbox の最下行はボタンの行で、右端に `[ ▼ ]`（畳む）か `[ ▲ ]`（広げる）が出ます。**畳む**と、herdr が許すいちばん低い高さ（送り先と合わせた高さの 1 割）まで縮みます。書きかけの文章は残り、畳んだままでも書いて送れます。フォーカスが移っても、勝手に畳んだり広げたりはしません。
+- `prefix+i` は、sendbox か、sendbox を開いている送り先を選んでいるときは畳む・広げる、それ以外のペインでは sendbox を開きます。sendbox を閉じるのは Ctrl+Q だけです。
 - マウスで選んだ範囲は、herdr のほかのペインと同じように自動でコピーされます（OSC52 を使うので、`herdr --remote` でつないでいても手元のクリップボードに入ります）。
 - 送り先の名前が変わったら（claude を起動したときなど）、sendbox の名前も付け直します。
 
@@ -64,9 +65,10 @@ auto_open = false  # worktree を開いたときに sendbox を自動で開か�
 ## しくみ
 
 - `herdr-plugin.toml`: アクション `toggle` と、sendbox のペイン `box`
-- `bin/toggle.sh`: sendbox を開く・閉じる
+- `bin/toggle.sh`: sendbox を開く・畳む・広げる
+- `bin/fold.sh`: sendbox を畳む・広げる（sendbox のボタンから呼ぶ）
 - `bin/auto-open.sh`: worktree が開いたとき（`worktree.created`・`worktree.opened`）に sendbox を開く
-- `bin/common.sh`: sendbox を開く処理（送り先を `SENDBOX_TARGET` で渡す）と、送り先ごとの sendbox の記録
+- `bin/common.sh`: sendbox を開く処理（送り先を `SENDBOX_TARGET` で渡す）、畳む・広げる処理、送り先ごとの sendbox の記録と畳んでいる印
 - `bin/box.sh`: sendbox のペインで micro を動かす。送り先の名前に合わせて sendbox の名前を付け直し、送り先が閉じたら sendbox を閉じる
-- `bin/send.sh`: 送り先へ送る。エージェントには `herdr agent prompt`、それ以外には `send-text` のあと Enter。送れたら送信履歴（プラグインの状態フォルダの `history`）に足す
+- `bin/send.sh`: 送り先へ送る。エージェントには `herdr agent prompt`、それ以外には `send-text` のあと Enter
 - `micro/`: sendbox 専用の micro の設定と Lua プラグイン。普段の micro の設定（`~/.config/micro`）には触れない
