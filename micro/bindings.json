@@ -3,6 +3,5 @@
     "Ctrl-j": "InsertNewline",
     "Alt-Enter": "InsertNewline",
     "Ctrl-q": "ForceQuit",
-    "MouseLeftRelease": "MouseRelease,lua:sendbox.copySelection",
-    "MouseLeft": "lua:sendbox.click|MousePress"
+    "MouseLeftRelease": "MouseRelease,lua:sendbox.copySelection"
 }

@@ -13,13 +13,11 @@ wait_and_exit() {
   exit 1
 }
 
-[ -n "$target" ] || wait_and_exit "送り先が分かりません。herdr のアクション「Sendbox: 開く・畳む・広げる」から開いてください。"
+[ -n "$target" ] || wait_and_exit "送り先が分かりません。herdr のアクション「Sendbox: 開く・閉じる」から開いてください。"
 command -v micro >/dev/null || wait_and_exit "micro が見つかりません。brew install micro（Linux はパッケージか https://micro-editor.github.io）で入れてから、もう一度開いてください。"
 command -v jq >/dev/null || wait_and_exit "jq が見つかりません。brew install jq（Linux は apt install jq など）を実行してから、もう一度開いてください。"
 
 echo "$me" >"$(box_file "$target")"
-# sendbox は広げた状態で開く。同じペインIDの古い印が残っていれば消す
-rm -f "$(fold_file "$me")"
 # 以前の版が残した送信履歴は使わないので消す
 rm -f "$state/history"
 
@@ -41,15 +39,12 @@ rm -rf "$mc/plug" && cp -R "$root/micro/plug" "$mc/plug"
     fi
     sleep 1
   done
-  rm -f "$(box_file "$target")" "$(fold_file "$me")"
+  rm -f "$(box_file "$target")"
   "$herdr" pane close "$me" >/dev/null 2>&1
 ) &
 watcher=$!
 
-# RUNEWIDTH_EASTASIAN=0: ▼▲ や ○ のような幅のあいまいな文字を、herdr と同じく 1 マスと数えさせる
-RUNEWIDTH_EASTASIAN=0 SENDBOX_SEND="$root/bin/send.sh" SENDBOX_FOLD="$root/bin/fold.sh" SENDBOX_FOLDED="$(fold_file "$me")" \
-  SENDBOX_TARGET="$target" micro -config-dir "$mc"
+SENDBOX_SEND="$root/bin/send.sh" SENDBOX_TARGET="$target" micro -config-dir "$mc"
 
 kill "$watcher" 2>/dev/null
-rm -f "$(fold_file "$me")"
 [ "$(cat "$(box_file "$target")" 2>/dev/null)" = "$me" ] && rm -f "$(box_file "$target")"

@@ -12,10 +12,10 @@ title = "sendbox"
 placement = "split"
 command = ["bash", "bin/box.sh"]
 
-# sendbox を開く・畳む・広げる。キーは herdr の config.toml で割り当てる（README 参照）。
+# sendbox を開く・閉じる。キーは herdr の config.toml で割り当てる（README 参照）。
 [[actions]]
 id = "toggle"
-title = "Sendbox: 開く・畳む・広げる"
+title = "Sendbox: 開く・閉じる"
 contexts = ["pane", "workspace"]
 command = ["bash", "bin/toggle.sh"]
 

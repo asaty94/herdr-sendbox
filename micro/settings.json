@@ -10,10 +10,7 @@
     "scrollbar": false,
     "softwrap": true,
     "wordwrap": true,
-    "statusline": true,
+    "statusline": false,
     "pluginchannels": [],
-    "pluginrepos": [],
-    "infobar": false,
-    "statusformatl": "$(sendbox.status)",
-    "statusformatr": "$(sendbox.button)"
+    "pluginrepos": []
 }
