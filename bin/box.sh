@@ -18,6 +18,8 @@ command -v micro >/dev/null || wait_and_exit "micro が見つかりません。b
 command -v jq >/dev/null || wait_and_exit "jq が見つかりません。brew install jq（Linux は apt install jq など）を実行してから、もう一度開いてください。"
 
 echo "$me" >"$(box_file "$target")"
+# sendbox は広げた状態で開く。同じペインIDの古い印が残っていれば消す
+rm -f "$(fold_file "$me")"
 # 以前の版が残した送信履歴は使わないので消す
 rm -f "$state/history"
 

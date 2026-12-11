@@ -81,12 +81,13 @@ resize_box() {
 toggle_fold() {
   local box="$1" f
   f="$(fold_file "$box")"
+  # 高さを変えられなかったときは印を戻し、ボタンの向きと高さを食い違わせない
   if [ -f "$f" ]; then
     rm -f "$f"
-    resize_box "$box" "$(conf_get height 0.2)"
+    resize_box "$box" "$(conf_get height 0.2)" || echo "$box" >"$f"
   else
     echo "$box" >"$f"
-    resize_box "$box" 0
+    resize_box "$box" 0 || rm -f "$f"
   fi
 }
 

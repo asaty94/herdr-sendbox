@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # sendbox の文章を送り先へ送る。使い方: send.sh <送り先のペインID> <文章>
-# 送れなかったときは理由を 1 行出して 1 で終わる（micro がその行を表示する）。
+# 送れなかったときは理由を 1 行出して 1 で終わる（micro がその行をボタンの行の左に出す）。
 set -u
 herdr="${HERDR_BIN_PATH:-herdr}"
 target="$1"
