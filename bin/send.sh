@@ -27,7 +27,10 @@ fi
 if [ -z "$(jq -r '.result.pane.agent // empty' <<<"$info")" ]; then
   text=$'\e[200~'"$text"$'\e[201~'
 fi
-"$herdr" pane send-text "$target" "$text" >/dev/null 2>&1 || { echo "届けられませんでした"; exit 1; }
+if ! err="$("$herdr" pane send-text "$target" "$text" 2>&1 >/dev/null)"; then
+  echo "届けられませんでした: $(jq -r '.error.message // empty' <<<"$err" 2>/dev/null || echo "$err")"
+  exit 1
+fi
 
 # 並べ替えなどで真上が送り先でなくなっていたら、ほかのペインへ移らないよう sendbox に残る
 if [ -n "$me" ]; then
