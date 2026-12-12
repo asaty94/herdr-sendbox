@@ -1,8 +1,8 @@
 id = "asaty94.sendbox"
 name = "sendbox"
-version = "0.5.0"
+version = "0.6.0"
 min_herdr_version = "0.9.5"
-description = "送り先のペインの下に sendbox を開き、Enter で送り先へ文章を送る（改行は Ctrl+J）"
+description = "送り先のペインの下に sendbox を開き、Enter で送り先の入力欄へ文章を届ける（送信はしない。改行は Ctrl+J）"
 platforms = ["macos", "linux"]
 
 # sendbox。中身は micro。toggle アクションが送り先と SENDBOX_TARGET を渡して開く。

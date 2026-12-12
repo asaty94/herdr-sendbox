@@ -1,7 +1,8 @@
 -- sendbox の micro プラグイン。
--- Enter で書いた文章を送り先へ送り、送れたら欄を空にする。改行は bindings.json の Ctrl+J。
+-- Enter で書いた文章を送り先の入力欄へ届け（送信はしない）、届けられたら sendbox を空にする。
+-- フォーカスを送り先へ移すのは send.sh。改行は bindings.json の Ctrl+J。
 -- マウスで選んだ範囲は、ボタンを離したときにクリップボードへコピーする。
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 local micro = import("micro")
 local shell = import("micro/shell")
